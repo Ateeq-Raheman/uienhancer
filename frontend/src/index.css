@@ -1,0 +1,118 @@
+html,
+body,
+#app {
+  height: 100%;
+}
+
+/*
+ * Theme tokens for our own custom-built surfaces (frappe-ui's native
+ * components — Button, FormControl, Dialog, Dropdown, Combobox — already
+ * theme themselves via their own `surface-*`/`ink-*`/`outline-*` CSS
+ * variables the moment `data-theme="dark"` is set on <html>; these three
+ * are just for the chrome/cards/plates we hand-built on top of them).
+ */
+/*
+ * Exact brand swatches (given, not approximated):
+ *   #223030 Deep Forest Green   -> light-mode ink / dark-mode canvas
+ *   #523D35 Dark Burgundy Brown -> sidebar border (NOT dark-mode surface
+ *                                  anymore — see below)
+ *   #959D90 Muted Sage Green    -> primary accent (active states, badges)
+ *   #BBA38F Warm Tan/Camel      -> secondary accent (badges)
+ *   #E8D9CD Soft Blush Beige    -> light-mode surface (cards)
+ *   #EFEFE9 Off-White Cream     -> light-mode canvas / dark-mode ink
+ * The two darkest/lightest swatches swap ink<->canvas roles between themes
+ * so both light and dark mode are built from the same six colors.
+ *
+ * Dark-mode `--ue-surface` (cards, the search pill, chart backgrounds via
+ * `bg-panel`) originally reused Dark Burgundy Brown directly — flagged as
+ * "looking very odd" on full-bleed surfaces like the chart card and an
+ * isolated pill like the search button, since a saturated warm brown reads
+ * as a jarring accent, not a neutral elevated surface, next to the Forest
+ * Green canvas. Replaced with a muted lighten of the canvas's own hue
+ * instead, so dark-mode cards read as "canvas, one step lighter" rather
+ * than a different, clashing color family.
+ */
+:root {
+  --ue-ink: 34 48 48;
+  --ue-canvas: 239 239 233;
+  --ue-surface: 232 217 205;
+}
+:root[data-theme='dark'] {
+  --ue-ink: 239 239 233;
+  --ue-canvas: 34 48 48;
+  --ue-surface: 46 58 56;
+}
+
+body {
+  background-color: rgb(var(--ue-canvas));
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--ue-ink) / 0.15) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--ue-ink) / 0.15);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.text-gradient {
+  background-image: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.skeleton {
+  background-image: linear-gradient(
+    90deg,
+    rgb(var(--ue-ink) / 0.06) 25%,
+    rgb(var(--ue-ink) / 0.12) 37%,
+    rgb(var(--ue-ink) / 0.06) 63%
+  );
+  background-size: 400% 100%;
+}
+
+/* Route transition: quick fade + rise, used by AppShell around <RouterView>. */
+.page-enter-active {
+  transition: opacity 0.22s ease-out, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.page-leave-active {
+  transition: opacity 0.12s ease-in;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.page-leave-to {
+  opacity: 0;
+}
+
+/* frappe-ui's Combobox popover (used by every Link field and the sidebar
+   "Jump to a doctype" box) sets only a min-width tied to its trigger, with no
+   cap — so it grows to fit its widest currently-loaded option and ends up a
+   different width every time it opens, sometimes overflowing past a narrow
+   trigger like the sidebar search. Options already truncate internally
+   (ComboboxResults.vue), so it's safe to just pin the popover to the
+   trigger's own width every time. */
+[data-slot='content'] {
+  width: var(--reka-combobox-trigger-width);
+}
+
+/* The Combobox trigger itself (the closed input/box, not the dropdown panel
+   above) has no width rule of its own — `Link.vue` only forwards `class`/
+   `style` to its own outer wrapper, not down into the Combobox, so nothing
+   was constraining the trigger to its parent's width. In a narrow container
+   like the sidebar this let it grow past the edge instead of respecting it. */
+[data-slot='trigger'] {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}

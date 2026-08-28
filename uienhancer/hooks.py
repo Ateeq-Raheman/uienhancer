@@ -11,15 +11,21 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "uienhancer",
-# 		"logo": "/assets/uienhancer/logo.png",
-# 		"title": "uienhancer",
-# 		"route": "/uienhancer",
-# 		"has_permission": "uienhancer.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "uienhancer",
+		"logo": "/assets/uienhancer/uienhancer-logo.svg",
+		"title": "UI Enhancer",
+		"route": "/uienhancer",
+	}
+]
+
+# Website Routes
+# ------------------
+
+website_route_rules = [
+	{"from_route": "/uienhancer/<path:app_path>", "to_route": "uienhancer"},
+]
 
 # Includes in <head>
 # ------------------
@@ -83,7 +89,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "uienhancer.install.before_install"
-# after_install = "uienhancer.install.after_install"
+after_install = "uienhancer.install.after_install"
 
 # Uninstallation
 # ------------
